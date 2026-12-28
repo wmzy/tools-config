@@ -47,6 +47,15 @@ type-checked 入口通过 `projectService` 自动定位项目中的 `tsconfig.js
 "tools-config/prettier"
 ```
 
+ESM 配置文件用默认导出：
+
+```js
+// prettier.config.mjs
+export { default } from 'tools-config/prettier';
+```
+
+`tools-config/prettier` 是 ESM 入口（`config/prettier/index.mjs`，带 `Options` 类型），JSON 导入属性在包内处理，消费方不需要 `with { type: 'json' }`。
+
 ## Stylelint
 
 ```js
@@ -90,4 +99,4 @@ export default {
 pnpm test
 ```
 
-`scripts/smoke.sh` 以消费方视角验证四个入口：ESLint 默认/type-checked 入口对 pass/fail 样本分别断言、包名导入的 exports map 回归、Prettier 与 Stylelint 对发布配置自检并拦截违规样本、TypeScript 以 `extends` 方式编译并断言默认零产物。CI 同时跑 `--frozen-lockfile` 安装，锁文件漂移会直接失败。
+`scripts/smoke.sh` 以消费方视角验证四个入口：ESLint 默认/type-checked 入口对 pass/fail 样本分别断言、包名导入的 exports map 回归、Prettier 与 Stylelint 对发布配置自检并拦截违规样本（Prettier 另有按包名 ESM 导入的消费方回归）、TypeScript 以 `extends` 方式编译并断言默认零产物。CI 同时跑 `--frozen-lockfile` 安装，锁文件漂移会直接失败。

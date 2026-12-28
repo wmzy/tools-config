@@ -51,6 +51,17 @@ if prettier --check --config config/prettier.json \
   fail 'prettier should reject unformatted.js'
 fi
 
+# --- Prettier：消费方视角，按包名 ESM 导入且不带导入属性（exports map 回归） ---
+# painless 集成暴露的缺陷：入口是裸 JSON 时，prettier 加载
+# `export { default } from 'tools-config/prettier'` 会以 Invalid configuration 退出。
+(
+  cd fixtures/prettier/consumer
+  prettier --check pass.js || fail 'prettier consumer package-name import'
+  if prettier --check unformatted.js >/dev/null 2>&1; then
+    fail 'prettier consumer should reject unformatted.js'
+  fi
+)
+
 # --- Stylelint：发布配置（ESM）可用 + 空块必须被拦下 ---
 stylelint --config config/stylelint/index.mjs fixtures/stylelint/pass.css ||
   fail 'stylelint pass'

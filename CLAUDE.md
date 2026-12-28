@@ -16,13 +16,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 All distributable configs live in `config/`. The package exposes five entry points via `exports` in `package.json`:
 
-| Import path                     | File                             |
-| ------------------------------- | -------------------------------- |
-| `tools-config/eslint`           | `config/eslint/index.mjs`        |
-| `tools-config/eslint/type-checked` | `config/eslint/type-checked.mjs` |
-| `tools-config/stylelint`        | `config/stylelint/index.mjs`     |
-| `tools-config/prettier`         | `config/prettier.json`           |
-| `tools-config/typescript`       | `config/typescript/tsconfig.json`|
+| Import path                        | File                              |
+| ---------------------------------- | --------------------------------- |
+| `tools-config/eslint`              | `config/eslint/index.mjs`         |
+| `tools-config/eslint/type-checked` | `config/eslint/type-checked.mjs`  |
+| `tools-config/stylelint`           | `config/stylelint/index.mjs`      |
+| `tools-config/prettier`            | `config/prettier/index.mjs`       |
+| `tools-config/typescript`          | `config/typescript/tsconfig.json` |
 
 ## Key Details
 
