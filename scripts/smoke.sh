@@ -91,4 +91,11 @@ fi
   fi
 )
 
+# --- 类型：消费方视角，NodeNext 下按包名默认导入，默认导出是配置对象本体 ---
+# 回归背景：包没有 "type": "module"，`.d.ts` 会被 NodeNext 当作 CJS 声明，
+# 默认导入拿到的是模块命名空间，属性访问全部报错；声明文件必须是 `.d.mts`。
+tsc --noEmit --strict --target es2022 --module nodenext --skipLibCheck \
+  fixtures/types/consumer.mts ||
+  fail 'tsc NodeNext consumer default imports'
+
 echo 'smoke OK'

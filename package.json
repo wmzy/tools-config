@@ -26,15 +26,15 @@
   ],
   "exports": {
     "./eslint": {
-      "types": "./config/eslint/index.d.ts",
+      "types": "./config/eslint/index.d.mts",
       "default": "./config/eslint/index.mjs"
     },
     "./eslint/type-checked": {
-      "types": "./config/eslint/type-checked.d.ts",
+      "types": "./config/eslint/type-checked.d.mts",
       "default": "./config/eslint/type-checked.mjs"
     },
     "./stylelint": {
-      "types": "./config/stylelint/index.d.ts",
+      "types": "./config/stylelint/index.d.mts",
       "default": "./config/stylelint/index.mjs"
     },
     "./prettier": {
